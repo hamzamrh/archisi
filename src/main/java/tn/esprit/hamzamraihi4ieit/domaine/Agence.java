@@ -37,4 +37,10 @@ public class Agence {
     @ToString.Exclude
     @Builder.Default
     private List<vehicule> vehicules = new ArrayList<>();
+
+    // methode de synchronisation : met a jour les deux cotes de l'association Agence <-> vehicule
+    public void addVehicule(vehicule vehicule) {
+        vehicules.add(vehicule);
+        vehicule.setAgence(this);
+    }
 }

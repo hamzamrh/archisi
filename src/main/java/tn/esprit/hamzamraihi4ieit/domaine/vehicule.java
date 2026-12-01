@@ -50,4 +50,11 @@ public class vehicule {
     @ToString.Exclude
     @Builder.Default
     private List<Maintenance> maintenances = new ArrayList<>();
+
+    // cote inverse de Reservation.vehicule (aucune colonne ajoutee) : utilise par les jointures J4 et J5
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    @JsonIgnore
+    @ToString.Exclude
+    @Builder.Default
+    private List<Reservation> reservations = new ArrayList<>();
 }
